@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Motor Custom 2026</title>
+    <link rel="stylesheet" href="proyecto.css">
+</head>
+<body>
+
+    <header id="cabecera">
+        <div class="contenedor-centrado">
+            <h1>Car Customizer Pro</h1>
+            <div id="login-area">
+                <div id="zona-entrada">
+                    <input type="text" id="user-name" placeholder="Tu nombre...">
+                    <button onclick="login()" class="btn-detalle">Entrar</button>
+                </div>
+                <div id="zona-usuario" style="display:none;">
+                    <span id="saludo"></span>
+                    <button onclick="logout()" class="btn-cambiar">Cambiar nombre</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <nav id="menu">
+        <ul class="contenedor-centrado">
+            <li><a href="#" onclick="navegar('sec-inicio')">Catálogo</a></li>
+            <li><a href="#" onclick="navegar('sec-garaje')">Mi Garaje</a></li>
+            <li><a href="#" onclick="navegar('sec-servicios')">Servicios</a></li>
+        </ul>
+    </nav>
+
+    <div id="wrapper" class="contenedor-centrado">
+        <main id="contenedor-principal">
+            
+            <section id="sec-inicio" class="pagina">
+                <h2>Vehículos Disponibles</h2>
+                <div id="lista-coches"></div>
+            </section>
+
+            <section id="sec-garaje" class="pagina" style="display:none;">
+                <h2>Configura tu Coche</h2>
+                <div id="configurador" class="coche">
+                    <p id="texto-seleccion">Coche seleccionado: <strong id="coche-nombre">Ninguno</strong></p>
+                    <br>
+                    <label>Color de carrocería:</label>
+                    <input type="color" id="color-coche">
+                    <br><br>
+                    <label>Extras:</label>
+                    <select id="extra-coche">
+                        <option value="Basico">Pack Básico</option>
+                        <option value="Sport">Pack Sport</option>
+                        <option value="Lujo">Pack Lujo</option>
+                    </select>
+                    <br><br>
+                    
+                    <div class="fila-botones">
+                        <div class="izquierda">
+                            <button onclick="guardarAjustes()" class="btn-detalle">Guardar Ajustes</button>
+                            <button onclick="eliminarDelGaraje()" class="btn-borrar">Eliminar del Garaje</button>
+                        </div>
+                        <div class="derecha">
+                            <button onclick="navegar('sec-confirmacion')" class="btn-comprar">¡COMPRAR AHORA!</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="sec-servicios" class="pagina" style="display:none;">
+                <h2>Servicios Adicionales</h2>
+                <div class="coche">
+                    <input type="checkbox" id="check-mantenimiento"> <strong>Mantenimiento VIP</strong>
+                </div>
+                <div class="coche">
+                    <input type="checkbox" id="check-seguro"> <strong>Seguro a Todo Riesgo</strong>
+                </div>
+                <button onclick="confirmarServicios()" class="btn-detalle">Confirmar Servicios</button>
+            </section>
+
+            <section id="sec-confirmacion" class="pagina" style="display:none; text-align: center;">
+                <div class="coche" style="border-color: #28a745; padding: 40px;">
+                    <h2 style="color: #28a745; margin-bottom: 20px;">¡COMPRA HECHA!</h2>
+                    <p>Tu coche personalizado ha sido reservado correctamente.</p>
+                    <br>
+                    <button class="btn-detalle" onclick="location.reload()">Realizar otro pedido</button>
+                </div>
+            </section>
+
+            <div id="resumen-pedido" class="coche" style="margin-top: 20px; border-style: dashed;">
+                <h3>Estado de tu Selección</h3>
+                <p id="info-pedido">Esperando selección...</p>
+                <p id="info-servicios" style="color: #888; margin-top:10px;"></p>
+            </div>
+        </main>
+    </div>
+
+    <script src="proyecto.js"></script>
+</body>
+</html>
